@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toon Quiz - Admin Login</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: radial-gradient(circle at center, #1e88e5, #0d47a1);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+      }
+      .login-box {
+        background: rgba(255, 253, 246, 0.95); /* backgroundCream */
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        border: 3px solid #ffd700; /* primaryGold */
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+      .login-box h2 {
+        color: #0d47a1; /* darkBlue */
+        margin-top: 0;
+        font-weight: 900;
+        letter-spacing: 1px;
+      }
+      .input-group {
+        margin-bottom: 20px;
+        text-align: left;
+      }
+      .input-group label {
+        display: block;
+        color: #0d47a1;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      .input-group input {
+        width: 90%;
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 2px solid #ccc;
+        font-size: 16px;
+        color: #0d47a1;
+        outline: none;
+      }
+      .input-group input:focus {
+        border-color: #1e88e5;
+      }
+      .btn-login {
+        background: #ffd700; /* primaryGold */
+        color: #0d47a1;
+        border: none;
+        padding: 15px;
+        width: 100%;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .btn-login:hover {
+        background: #ffb300; /* darkGold */
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+      }
+      .error {
+        color: #d32f2f;
+        background: #ffcdd2;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-box">
+      <h2>🏆 ADMIN PANEL</h2>
+      <p style="color: #607d8b; margin-bottom: 30px;">Login to manage Toon Quiz</p>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" name="username" required placeholder="Enter admin username" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn-login">Secure Login</button>
+      </form>
+    </div>
+  </body>
+</html>

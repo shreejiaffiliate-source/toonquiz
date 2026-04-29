@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Players - Toon Quiz</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f9;
+        color: #333;
+      }
+      .header {
+        background: #0d47a1;
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+        color: #ffd700;
+      }
+      .back-btn {
+        background: #1e88e5;
+        color: white;
+        text-decoration: none;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .back-btn:hover {
+        background: #1565c0;
+      }
+      .container {
+        padding: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .panel {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .panel h2 {
+        margin-top: 0;
+        color: #0d47a1;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+      }
+      th {
+        background-color: #f8f9fa;
+        color: #0d47a1;
+        font-weight: bold;
+      }
+      tr:hover {
+        background-color: #f1f5f9;
+      }
+      .rank {
+        font-weight: bold;
+        color: white;
+        background: #0d47a1;
+        padding: 5px 10px;
+        border-radius: 10px;
+        text-align: center;
+        display: inline-block;
+        min-width: 20px;
+      }
+      .score {
+        color: #2e7d32;
+        font-weight: 900;
+        font-size: 16px;
+      }
+      .badge {
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 12px;
+        background: #e3f2fd;
+        color: #1e88e5;
+        font-weight: bold;
+      }
+      .date-col {
+        color: grey;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>👥 All Registered Players</h1>
+      <div>
+        <a href="javascript:history.back()" class="back-btn">⬅ Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="panel">
+        <h2>Complete Player Database</h2>
+        <table>
+          <thead>
+            <tr>
+              <th># ID</th>
+              <th>Player Name</th>
+              <th>Username / Email</th>
+              <th>Hearts</th>
+              <th>Game IQ</th>
+              <th>Total Earnings</th>
+              <th>Joined Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for player in all_players %}
+              <tr>
+                <td>
+                  <span class="rank">{{ forloop.counter }}</span>
+                </td>
+                <td style="font-weight: bold;">{{ player.user.first_name|default:'Player' }}</td>
+                <td>
+                  <div style="color: #1E88E5; font-weight: bold;">@{{ player.user.username }}</div>
+                  <div style="font-size: 12px; color: grey;">{{ player.user.email }}</div>
+                </td>
+                <td>❤️ {{ player.hearts }}</td>
+                <td>
+                  <span class="badge">IQ: {{ player.game_iq }}</span>
+                </td>
+                <td class="score">🪙 {{ player.total_earnings }}</td>
+                <td class="date-col">{{ player.user.date_joined|date:'d M, Y' }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="7" style="text-align:center; color:grey; padding: 30px;">No players available in the database.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

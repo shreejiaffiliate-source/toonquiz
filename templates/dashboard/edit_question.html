@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Question</title>
+    <style>
+      body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; }
+      .header { background: #0d47a1; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+      .btn-back { background: #607d8b; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; }
+      .container { padding: 30px; max-width: 800px; margin: 0 auto; }
+      .panel { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); margin-bottom: 20px;}
+      
+      /* Danger Zone Style */
+      .danger-panel { background: #fff5f5; border: 2px solid #ffcdd2; border-radius: 15px; padding: 20px; }
+      .danger-title { color: #d32f2f; margin-top: 0; font-size: 18px; }
+      .btn-danger { background: #f44336; color: white; border: none; padding: 10px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+      .btn-danger:hover { background: #d32f2f; }
+
+      .form-group { margin-bottom: 15px; }
+      .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #607d8b; }
+      .form-group input[type="text"], .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+      
+      /* Checkbox Style */
+      .checkbox-container { display: flex; align-items: center; gap: 10px; padding: 10px; background: #e3f2fd; border-radius: 8px; border: 1px solid #bbdefb; margin-bottom: 15px;}
+      .checkbox-container input { width: 20px; height: 20px; cursor: pointer; }
+      .checkbox-container label { margin-bottom: 0; color: #1e88e5; cursor: pointer;}
+
+      .btn-submit { background: #ff9800; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+      .btn-submit:hover { background: #f57c00; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1 style="color:#ffd700; margin:0;">Edit Question ID: {{ question.id }}</h1>
+      <a href="{% url 'admin_questions' %}" class="btn-back">Cancel</a>
+    </div>
+
+    <div class="container">
+      <div class="panel">
+        <form method="POST">
+          {% csrf_token %}
+          
+          <div class="checkbox-container">
+            <input type="checkbox" id="is_active" name="is_active" {% if question.is_active %}checked{% endif %}>
+            <label for="is_active">Question is Active (Visible to players)</label>
+          </div>
+
+          <div class="form-group">
+            <label>Question Text</label>
+            <textarea name="text" rows="3" required>{{ question.text }}</textarea>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <div class="form-group" style="flex:1;"><label>Option A</label><input type="text" name="option_a" value="{{ question.option_a }}" required /></div>
+            <div class="form-group" style="flex:1;"><label>Option B</label><input type="text" name="option_b" value="{{ question.option_b }}" required /></div>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <div class="form-group" style="flex:1;"><label>Option C</label><input type="text" name="option_c" value="{{ question.option_c }}" required /></div>
+            <div class="form-group" style="flex:1;"><label>Option D</label><input type="text" name="option_d" value="{{ question.option_d }}" required /></div>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <div class="form-group" style="flex:1;">
+              <label>Correct Opt</label>
+              <select name="correct_option" required>
+                <option value="A" {% if question.correct_option == 'A' %}selected{% endif %}>A</option>
+                <option value="B" {% if question.correct_option == 'B' %}selected{% endif %}>B</option>
+                <option value="C" {% if question.correct_option == 'C' %}selected{% endif %}>C</option>
+                <option value="D" {% if question.correct_option == 'D' %}selected{% endif %}>D</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label>Difficulty</label>
+              <select name="difficulty" required>
+                <option value="KIDS" {% if question.difficulty == 'KIDS' %}selected{% endif %}>Kids</option>
+                <option value="EASY" {% if question.difficulty == 'EASY' %}selected{% endif %}>Easy</option>
+                <option value="MEDIUM" {% if question.difficulty == 'MEDIUM' %}selected{% endif %}>Medium</option>
+                <option value="HARD" {% if question.difficulty == 'HARD' %}selected{% endif %}>Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Category</label>
+            <select name="category_id">
+              <option value="">None</option>
+              {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if question.category_model and question.category_model.id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit">Update Question</button>
+        </form>
+      </div>
+
+      <div class="danger-panel">
+        <h3 class="danger-title">Danger Zone</h3>
+        <p style="margin-top: 0; color: #555;">Permanently delete this question from the database. This action cannot be undone.</p>
+        <a href="{% url 'delete_question' question.id %}" class="btn-danger" onclick="return confirm('Are you absolutely sure? This will delete the question forever.');">
+          🗑️ Delete Question Permanently
+        </a>
+      </div>
+
+    </div>
+  </body>
+</html>
